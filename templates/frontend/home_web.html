@@ -1,0 +1,179 @@
+{% extends "layout/homepage.html" %}
+
+{% block title %}ເວບໄຊ{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="header">
+    <div class="container">
+        <h1 class="logo">ການພັນນາມງົວ</h1>
+    </div>
+</div>
+
+<!-- ເນື້ອຫາອື່ນໆຂອງໜ້າ home_web -->
+ <!-- Sport Menu -->
+    <div class="sport-menu">
+        <div class="sport-menu-container">
+            <span class="sport-item active">Football (13)</span>
+            <span class="sport-item">Basketball</span>
+            <span class="sport-item">Tennis</span>
+            <span class="sport-item">Table Tennis</span>
+            <span class="sport-item">Ice Hockey</span>
+            <span class="sport-item">Experts</span>
+            <span class="sport-item">Handball</span>
+            <span class="sport-item">Volleyball</span>
+            <span class="sport-item">Baseball</span>
+            <span class="sport-item">American Football</span>
+            <span class="sport-item">More</span>
+        </div>
+    </div>
+    
+    <div class="container mt-3">
+        <!-- Title -->
+        <h6 class="mb-3" style="font-weight: 500;">Football today - linescore and schedule for Premier League, Champions League</h6>
+        
+        <!-- Filter Menu -->
+        <div class="filter-menu">
+            <span class="filter-tab active">All</span>
+            <span class="filter-tab">Favourites</span>
+            <span class="filter-tab">Competitions</span>
+        </div>
+        
+        <!-- Secondary Filter Menu -->
+        <div class="filter-menu mb-3">
+            <span class="filter-tab active">Live (38)</span>
+            <span class="filter-tab">Finished</span>
+            <span class="filter-tab">Upcoming</span>
+            <span class="filter-tab">Odds</span>
+        </div>
+        
+        <!-- Matches List -->
+        <h6 class="league-title">World</h6>
+        <div class="match-card">
+            <div class="match-header">FIFA Club World Cup, Knockout stage</div>
+            
+            <!-- Match 1 -->
+            <div class="match-row">
+                <div class="row align-items-center">
+                    <div class="col-3 col-sm-2">
+                        <span class="match-time">02:00</span>
+                    </div>
+                    <div class="col-7 col-sm-8">
+                        <div class="row align-items-center">
+                            <div class="col-5 text-end team-name">Inter</div>
+                            <div class="col-2 text-center score">0</div>
+                            <div class="col-5 text-start team-name">Fluminense</div>
+                        </div>
+                    </div>
+                    <div class="col-2 col-sm-2 text-end">
+                        <span class="match-status">FT</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Match 2 -->
+            <div class="match-row">
+                <div class="row align-items-center">
+                    <div class="col-3 col-sm-2">
+                        <span class="match-time">08:00</span>
+                    </div>
+                    <div class="col-7 col-sm-8">
+                        <div class="row align-items-center">
+                            <div class="col-5 text-end team-name">Man City</div>
+                            <div class="col-2 text-center score">3</div>
+                            <div class="col-5 text-start team-name">Al-Hilal</div>
+                        </div>
+                    </div>
+                    <div class="col-2 col-sm-2 text-end">
+                        <span class="match-status">AET</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h6 class="league-title">Brazil</h6>
+        <div class="match-card">
+            <div class="match-header">Brasileirão Série B</div>
+            
+            <!-- Match 1 -->
+            <div class="match-row">
+                <div class="row align-items-center">
+                    <div class="col-3 col-sm-2">
+                        <span class="match-time">05:00</span>
+                    </div>
+                    <div class="col-7 col-sm-8">
+                        <div class="row align-items-center">
+                            <div class="col-5 text-end team-name">Paysandu</div>
+                            <div class="col-2 text-center score">2</div>
+                            <div class="col-5 text-start team-name">Ferroviária</div>
+                        </div>
+                    </div>
+                    <div class="col-2 col-sm-2 text-end">
+                        <span class="match-status">FT</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Match 2 -->
+            <div class="match-row">
+                <div class="row align-items-center">
+                    <div class="col-3 col-sm-2">
+                        <span class="match-time">07:00</span>
+                    </div>
+                    <div class="col-7 col-sm-8">
+                        <div class="row align-items-center">
+                            <div class="col-5 text-end team-name">Cuiabá</div>
+                            <div class="col-2 text-center score">0</div>
+                            <div class="col-5 text-start team-name">Botafogo-SP</div>
+                        </div>
+                    </div>
+                    <div class="col-2 col-sm-2 text-end">
+                        <span class="match-status">FT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Other Sections -->
+        <div class="match-card mt-3">
+            <div class="match-header">FIFA Club World Cup</div>
+            <div class="match-row text-center py-2">
+                <strong>15 Jun</strong>
+            </div>
+            <div class="match-row">
+                Round of 18 - Inter
+            </div>
+            <div class="match-row">
+                Round of 18 - Man City
+            </div>
+            <div class="match-row">
+                Rankings
+            </div>
+        </div>
+        
+        <div class="match-card mt-3">
+            <div class="match-row text-center py-2">
+                <strong>0 - 2 FT</strong>
+            </div>
+            <div class="match-row text-center">
+                Fluminense
+            </div>
+        </div>
+        
+        <div class="match-card mt-3">
+            <div class="match-row text-center py-2">
+                Al-Hilal
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block footer %}
+{{ super() }} <!-- ຮັບ footer ຈາກ base template -->
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // JavaScript ສະເພາະຂອງໜ້ານີ້
+</script>
+{% endblock %}

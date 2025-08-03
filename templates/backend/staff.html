@@ -1,0 +1,362 @@
+{% extends "layout/dashboard.html" %}
+
+{% block title %}ຈັດການຂໍ້ມູນພະນັກງານ{% endblock %}
+
+{% block content %}
+<style>
+        body {
+            overflow-x: hidden;
+            font-family: 'Noto Sans Lao', sans-serif;
+        }
+        .sidebar {
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            background: #212529;
+            color: white;
+            transition: all 0.3s;
+            overflow-y: auto;
+        }
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: #495057;
+            color: white;
+        }
+        .sidebar .nav-link i {
+            margin-right: 10px;
+        }
+        .main-content {
+            margin-left: 300px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Mobile styles */
+        @media (max-width: 992px) {
+            .sidebar {
+                margin-left: -250px;
+            }
+            .sidebar.active {
+                margin-left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            .main-content.active {
+                margin-left: 250px;
+                width: calc(100% - 250px);
+            }
+        }
+        
+        /* Dark overlay when sidebar is open on mobile */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        .overlay.active {
+            display: block;
+        }
+        
+        /* User avatar styles */
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .user-avatar-lg {
+            width: 100px;
+            height: 100px;
+        }
+        
+        /* Status badges */
+        .badge-online {
+            background-color: #28a745;
+        }
+        .badge-offline {
+            background-color: #6c757d;
+        }
+        .badge-away {
+            background-color: #ffc107;
+            color: #212529;
+        }
+    </style>
+<!-- ເນື້ອຫາອື່ນໆຂອງໜ້າ home_web -->
+ <!-- Sport Menu -->
+    <div class="d-flex">
+        <!-- Sidebar -->      
+
+        <!-- Overlay for mobile -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-light rounded-3 mb-4">
+                <div class="container-fluid">
+                    <button class="navbar-toggler d-lg-none" type="button" id="sidebarToggle">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="d-flex w-100 w-lg-auto">
+                        <div class="input-group me-2">
+                            <input class="form-control" type="search" placeholder="ຄົ້ນຫາຜູ້ໃຊ້..." aria-label="Search">
+                            <button class="btn btn-outline-success" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+            </nav>
+
+            <!-- Page Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">ຈັດການຂໍ້ມູນພະນັກງານ</h1>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                    <i class="bi bi-plus-lg"></i> ເພີ່ມພະນັກງານ
+                </button>
+            </div>
+
+          
+
+            <!-- Users Table -->
+            <div class="card mb-4">
+                
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <!-- <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="selectAll">
+                                        </div> -->
+                                    </th>
+                                    <th>ຜູ້ໃຊ້</th>
+                                    <th>ອີເມວ</th>
+                                    <th>ສະຖານະ</th>
+                                    <th>ບົດບາດ</th>
+                                   
+                                    <th>ການກະທຳ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://randomuser.me/api/portraits/men/1.jpg" class="user-avatar rounded-circle me-3" alt="Avatar">
+                                            <div>
+                                                <h6 class="mb-0">ຈັນ ສຸກດີ</h6>
+                                                <small class="text-muted">@johnsmith</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>john.smith@example.com</td>
+                                    <td><span class="badge badge-online rounded-pill">ກຳລັງໃຊ້ງານ</span></td>
+                                    <td>ຜູ້ດູແລລະບົບ</td>
+                                
+                                    <td>
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="bi bi-gear"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>ເບິ່ງ</a></li>
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>ແກ້ໄຂ</a></li>
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i>ສົ່ງຂໍ້ຄວາມ</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>ລົບ</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://randomuser.me/api/portraits/women/4.jpg" class="user-avatar rounded-circle me-3" alt="Avatar">
+                                            <div>
+                                                <h6 class="mb-0">ແພງພອນ ສີລາວັນ</h6>
+                                                <small class="text-muted">@emilyd</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>emily.d@example.com</td>
+                                    <td><span class="badge badge-online rounded-pill">ກຳລັງໃຊ້ງານ</span></td>
+                                    <td>ສະມາຊິກ</td>
+                                  
+                                    <td>
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="bi bi-gear"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>ເບິ່ງ</a></li>
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>ແກ້ໄຂ</a></li>
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i>ສົ່ງຂໍ້ຄວາມ</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>ລົບ</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://randomuser.me/api/portraits/men/5.jpg" class="user-avatar rounded-circle me-3" alt="Avatar">
+                                            <div>
+                                                <h6 class="mb-0">ສົມພອນ ໄຊຍະລາດ</h6>
+                                                <small class="text-muted">@robertw</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>robert.w@example.com</td>
+                                    <td><span class="badge badge-offline rounded-pill">ບໍ່ໄດ້ໃຊ້ງານ</span></td>
+                                    <td>ສະມາຊິກ</td>
+                                  
+                                    <td>
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                <i class="bi bi-gear"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>ເບິ່ງ</a></li>
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>ແກ້ໄຂ</a></li>
+                                                <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i>ສົ່ງຂໍ້ຄວາມ</a></li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>ລົບ</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Page navigation" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">ກ່ອນໜ້າ</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">ຖັດໄປ</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">ເພີ່ມຜູ້ໃຊ້ໃໝ່</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">ຊື່</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">ນາມສະກຸນ</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">ອີເມວ</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="username" class="form-label">ຊື່ຜູ້ໃຊ້</label>
+                                <input type="text" class="form-control" id="username" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password" class="form-label">ລະຫັດຜ່ານ</label>
+                                <input type="password" class="form-control" id="password" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="confirmPassword" class="form-label">ຢືນຢັນລະຫັດຜ່ານ</label>
+                                <input type="password" class="form-control" id="confirmPassword" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="role" class="form-label">ບົດບາດ</label>
+                                <select class="form-select" id="role" required>
+                                    <option value="">ເລືອກບົດບາດ</option>
+                                    <option value="admin">ຜູ້ດູແລລະບົບ</option>
+                                    <option value="editor">ຜູ້ແກ້ໄຂ</option>
+                                    <option value="author">ຜູ້ຂຽນ</option>
+                                    <option value="subscriber">ສະມາຊິກ</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="status" class="form-label">ສະຖານະ</label>
+                                <select class="form-select" id="status" required>
+                                    <option value="active" selected>ໃຊ້ງານ</option>
+                                    <option value="inactive">ບໍ່ໃຊ້ງານ</option>
+                                    <option value="suspended">ຖືກຢຸດໃຊ້ງານ</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="avatar" class="form-label">ຮູບໂປຣຟາຍ</label>
+                                <input class="form-control" type="file" id="avatar">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ຍົກເລີກ</button>
+                    <button type="button" class="btn btn-primary">ເພີ່ມຜູ້ໃຊ້</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block footer %}
+{{ super() }} <!-- ຮັບ footer ຈາກ base template -->
+{% endblock %}
+
+{% block scripts %}
+ 
+{% endblock %}

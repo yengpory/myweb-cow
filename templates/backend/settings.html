@@ -1,0 +1,712 @@
+
+
+{% extends "layout/dashboard.html" %}
+
+{% block title %}users{% endblock %}
+
+{% block content %}
+ <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --info-color: #36b9cc;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background-color: #f8f9fc;
+        }
+        
+        /* Sidebar Styles */
+       
+        /* Main Content Styles */
+        .main-content {
+            margin-left: 260px;
+            transition: all 0.3s;
+        }
+        
+        /* Top Navigation */
+        .topbar {
+            height: 4.375rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        /* Card Styles */
+        .card {
+            border: none;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            padding: 1rem 1.35rem;
+        }
+        
+        /* Settings Specific Styles */
+        .settings-section {
+            padding: 2rem 0;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
+        }
+        
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                margin-left: -250px;
+            }
+            .sidebar.active {
+                margin-left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            .main-content.active {
+                margin-left: 250px;
+                width: calc(100% - 250px);
+            }
+        }
+        
+        /* Dark overlay when sidebar is open on mobile */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Custom avatar styles */
+        .avatar-upload {
+            position: relative;
+            max-width: 150px;
+            margin: 0 auto;
+        }
+        
+        .avatar-upload .avatar-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #f8f9fc;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .avatar-upload .btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+    </style>
+<!-- ເນື້ອຫາອື່ນໆຂອງໜ້າ home_web -->
+ <!-- Sport Menu -->
+     <div class="d-flex">
+       
+       
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <button class="btn btn-link d-md-none rounded-circle mr-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <!-- Page Heading -->
+                <div class="d-flex align-items-center">
+                    <h1 class="h3 mb-0 text-gray-800">Settings</h1>
+                </div>
+
+                <!-- Topbar Navbar -->
+                <ul class="navbar-nav ml-auto">
+                    <!-- Nav Item - Search Dropdown (Visible Only XS) -->
+                    <li class="nav-item dropdown no-arrow d-sm-none">
+                        <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-search"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in" aria-labelledby="searchDropdown">
+                            <form class="form-inline mr-auto w-100 navbar-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" type="button">
+                                            <i class="bi bi-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </li>
+
+                    <!-- Nav Item - User Information -->
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="me-2 d-none d-lg-inline text-gray-600 small">Admin User</span>
+                            <img class="img-profile rounded-circle" src="https://source.unsplash.com/QAB-WJcbgJk/60x60">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="profile.html">
+                                <i class="bi bi-person me-2 text-gray-400"></i>
+                                Profile
+                            </a>
+                            <a class="dropdown-item" href="settings.html">
+                                <i class="bi bi-gear me-2 text-gray-400"></i>
+                                Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                                <i class="bi bi-box-arrow-right me-2 text-gray-400"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Begin Page Content -->
+            <div class="container-fluid settings-section">
+                <div class="row">
+                    <div class="col-lg-3 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="m-0 font-weight-bold text-primary">Settings Menu</h6>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush">
+                                    <a href="#profile" class="list-group-item list-group-item-action active" data-bs-toggle="pill">
+                                        <i class="bi bi-person me-2"></i>Profile
+                                    </a>
+                                    <a href="#account" class="list-group-item list-group-item-action" data-bs-toggle="pill">
+                                        <i class="bi bi-lock me-2"></i>Account
+                                    </a>
+                                    <a href="#security" class="list-group-item list-group-item-action" data-bs-toggle="pill">
+                                        <i class="bi bi-shield-lock me-2"></i>Security
+                                    </a>
+                                    <a href="#notifications" class="list-group-item list-group-item-action" data-bs-toggle="pill">
+                                        <i class="bi bi-bell me-2"></i>Notifications
+                                    </a>
+                                    <a href="#preferences" class="list-group-item list-group-item-action" data-bs-toggle="pill">
+                                        <i class="bi bi-sliders me-2"></i>Preferences
+                                    </a>
+                                    <a href="#billing" class="list-group-item list-group-item-action" data-bs-toggle="pill">
+                                        <i class="bi bi-credit-card me-2"></i>Billing
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-9">
+                        <div class="tab-content">
+                            <!-- Profile Settings Tab -->
+                            <div class="tab-pane fade show active" id="profile">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 font-weight-bold text-primary">Profile Settings</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="row mb-4">
+                                                <div class="col-md-6 mb-3 mb-md-0">
+                                                    <div class="avatar-upload">
+                                                        <div class="avatar-preview" id="imagePreview" style="background-image: url('https://source.unsplash.com/QAB-WJcbgJk/150x150');">
+                                                        </div>
+                                                        <button type="button" class="btn btn-primary btn-sm">
+                                                            <i class="bi bi-camera"></i>
+                                                        </button>
+                                                        <input type="file" class="d-none" id="imageUpload" accept="image/*">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6 d-flex align-items-center">
+                                                    <div>
+                                                        <h5 class="mb-1">Admin User</h5>
+                                                        <p class="mb-2 text-muted">Administrator</p>
+                                                        <button type="button" class="btn btn-outline-primary btn-sm">
+                                                            <i class="bi bi-cloud-arrow-up me-1"></i> Upload New Photo
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="firstName" class="form-label">First Name</label>
+                                                    <input type="text" class="form-control" id="firstName" value="Admin">
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="lastName" class="form-label">Last Name</label>
+                                                    <input type="text" class="form-control" id="lastName" value="User">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="username" class="form-label">Username</label>
+                                                <input type="text" class="form-control" id="username" value="admin_user">
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="bio" class="form-label">Bio</label>
+                                                <textarea class="form-control" id="bio" rows="3">System administrator with full access to all settings and configurations.</textarea>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="location" class="form-label">Location</label>
+                                                <input type="text" class="form-control" id="location" value="New York, USA">
+                                            </div>
+                                            
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">Save Changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Account Settings Tab -->
+                            <div class="tab-pane fade" id="account">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 font-weight-bold text-primary">Account Settings</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <h5 class="mb-3">Login Information</h5>
+                                            
+                                            <div class="mb-3">
+                                                <label for="email" class="form-label">Email Address</label>
+                                                <input type="email" class="form-control" id="email" value="admin@example.com">
+                                            </div>
+                                            
+                                            <div class="mb-4">
+                                                <label for="currentPassword" class="form-label">Current Password</label>
+                                                <input type="password" class="form-control" id="currentPassword">
+                                            </div>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6 mb-3 mb-md-0">
+                                                    <label for="newPassword" class="form-label">New Password</label>
+                                                    <input type="password" class="form-control" id="newPassword">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                                    <input type="password" class="form-control" id="confirmPassword">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="alert alert-warning">
+                                                <i class="bi bi-exclamation-triangle me-2"></i> After changing your password, you'll be logged out of all devices except this one.
+                                            </div>
+                                            
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">Update Account</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Security Settings Tab -->
+                            <div class="tab-pane fade" id="security">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 font-weight-bold text-primary">Security Settings</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="mb-3">Two-Factor Authentication</h5>
+                                        
+                                        <div class="mb-4">
+                                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                                <div>
+                                                    <h6 class="mb-0">SMS Authentication</h6>
+                                                    <small class="text-muted">Require a code sent to your phone via SMS</small>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="smsAuth" checked>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                                <div>
+                                                    <h6 class="mb-0">Authenticator App</h6>
+                                                    <small class="text-muted">Use an authenticator app like Google Authenticator</small>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="appAuth">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="mb-0">Email Verification</h6>
+                                                    <small class="text-muted">Require verification via email for new devices</small>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="emailAuth" checked>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <h5 class="mb-3">Active Sessions</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Device</th>
+                                                        <th>IP Address</th>
+                                                        <th>Last Active</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Chrome on Windows</td>
+                                                        <td>192.168.1.1</td>
+                                                        <td>Just now</td>
+                                                        <td><button class="btn btn-sm btn-outline-danger">Logout</button></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Safari on iPhone</td>
+                                                        <td>192.168.1.2</td>
+                                                        <td>2 hours ago</td>
+                                                        <td><button class="btn btn-sm btn-outline-danger">Logout</button></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Firefox on Mac</td>
+                                                        <td>192.168.1.3</td>
+                                                        <td>1 day ago</td>
+                                                        <td><button class="btn btn-sm btn-outline-danger">Logout</button></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        
+                                        <div class="text-end mt-3">
+                                            <button type="button" class="btn btn-danger">Logout All Other Devices</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Notification Settings Tab -->
+                            <div class="tab-pane fade" id="notifications">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 font-weight-bold text-primary">Notification Settings</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <h5 class="mb-3">Email Notifications</h5>
+                                            
+                                            <div class="mb-3">
+                                                <div class="form-check form-switch mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                                    <label class="form-check-label" for="emailNotifications">Enable email notifications</label>
+                                                </div>
+                                                <small class="text-muted">You'll receive notifications via email</small>
+                                            </div>
+                                            
+                                            <div class="mb-4">
+                                                <label class="form-label">Notification Types</label>
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="systemAlerts" checked>
+                                                    <label class="form-check-label" for="systemAlerts">System alerts</label>
+                                                </div>
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="securityAlerts" checked>
+                                                    <label class="form-check-label" for="securityAlerts">Security alerts</label>
+                                                </div>
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="featureUpdates">
+                                                    <label class="form-check-label" for="featureUpdates">Feature updates</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="newsletter" checked>
+                                                    <label class="form-check-label" for="newsletter">Newsletter</label>
+                                                </div>
+                                            </div>
+                                            
+                                            <h5 class="mb-3">Push Notifications</h5>
+                                            
+                                            <div class="mb-3">
+                                                <div class="form-check form-switch mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="pushNotifications">
+                                                    <label class="form-check-label" for="pushNotifications">Enable push notifications</label>
+                                                </div>
+                                                <small class="text-muted">You'll receive notifications on your devices</small>
+                                            </div>
+                                            
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">Save Preferences</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Preferences Tab -->
+                            <div class="tab-pane fade" id="preferences">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 font-weight-bold text-primary">System Preferences</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <h5 class="mb-3">Appearance</h5>
+                                            
+                                            <div class="row mb-4">
+                                                <div class="col-md-6 mb-3 mb-md-0">
+                                                    <label class="form-label">Theme</label>
+                                                    <select class="form-select">
+                                                        <option selected>Light</option>
+                                                        <option>Dark</option>
+                                                        <option>System</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Color Scheme</label>
+                                                    <select class="form-select">
+                                                        <option selected>Default</option>
+                                                        <option>Blue</option>
+                                                        <option>Green</option>
+                                                        <option>Red</option>
+                                                        <option>Purple</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-4">
+                                                <label class="form-label">Layout</label>
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="radio" name="layout" id="fluidLayout" checked>
+                                                    <label class="form-check-label" for="fluidLayout">Fluid (full width)</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="layout" id="boxedLayout">
+                                                    <label class="form-check-label" for="boxedLayout">Boxed</label>
+                                                </div>
+                                            </div>
+                                            
+                                            <h5 class="mb-3">Dashboard</h5>
+                                            
+                                            <div class="mb-3">
+                                                <div class="form-check form-switch mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="compactMode">
+                                                    <label class="form-check-label" for="compactMode">Compact mode</label>
+                                                </div>
+                                                <small class="text-muted">Reduce padding and spacing for more content</small>
+                                            </div>
+                                            
+                                            <div class="mb-4">
+                                                <div class="form-check form-switch mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="fixedNavbar" checked>
+                                                    <label class="form-check-label" for="fixedNavbar">Fixed navbar</label>
+                                                </div>
+                                                <small class="text-muted">Keep navbar at the top when scrolling</small>
+                                            </div>
+                                            
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">Save Preferences</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Billing Settings Tab -->
+                            <div class="tab-pane fade" id="billing">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 font-weight-bold text-primary">Billing Information</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-4">
+                                            <div class="col-md-6 mb-3 mb-md-0">
+                                                <div class="card h-100">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title">Current Plan</h5>
+                                                        <h2 class="card-text text-primary">Premium</h2>
+                                                        <p class="card-text">$29.99/month</p>
+                                                        <button class="btn btn-outline-primary btn-sm">Change Plan</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title">Next Billing Date</h5>
+                                                        <h2 class="card-text text-primary">May 15, 2023</h2>
+                                                        <p class="card-text">Auto-renewal enabled</p>
+                                                        <button class="btn btn-outline-secondary btn-sm">Cancel Subscription</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <h5 class="mb-3">Payment Method</h5>
+                                        
+                                        <div class="card mb-4">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <i class="bi bi-credit-card-2-front fs-4 me-3"></i>
+                                                        <span class="fw-bold">VISA ending in 4242</span>
+                                                    </div>
+                                                    <button class="btn btn-sm btn-outline-primary">Change</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <h5 class="mb-3">Billing History</h5>
+                                        
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Description</th>
+                                                        <th>Amount</th>
+                                                        <th>Status</th>
+                                                        <th>Invoice</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Apr 15, 2023</td>
+                                                        <td>Premium Plan</td>
+                                                        <td>$29.99</td>
+                                                        <td><span class="badge bg-success">Paid</span></td>
+                                                        <td><a href="#">Download</a></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Mar 15, 2023</td>
+                                                        <td>Premium Plan</td>
+                                                        <td>$29.99</td>
+                                                        <td><span class="badge bg-success">Paid</span></td>
+                                                        <td><a href="#">Download</a></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Feb 15, 2023</td>
+                                                        <td>Premium Plan</td>
+                                                        <td>$29.99</td>
+                                                        <td><span class="badge bg-success">Paid</span></td>
+                                                        <td><a href="#">Download</a></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.container-fluid -->
+        </div>
+        <!-- End of Main Content -->
+
+        <!-- Footer -->
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>Copyright &copy; Your Website 2023</span>
+                </div>
+            </div>
+        </footer>
+        <!-- End of Footer -->
+    </div>
+     <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}
+
+{% block footer %}
+{{ super() }} <!-- ຮັບ footer ຈາກ base template -->
+{% endblock %}
+
+{% block scripts %}
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Toggle sidebar on mobile
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+        const overlay = document.getElementById('overlay');
+        
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+        
+        // Close sidebar when clicking on overlay
+        overlay.addEventListener('click', function() {
+            sidebar.classList.remove('active');
+            mainContent.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Avatar upload preview
+        document.getElementById('imageUpload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').style.backgroundImage = `url(${e.target.result})`;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Simulate tab persistence
+        const urlParams = new URLSearchParams(window.location.search);
+        const activeTab = urlParams.get('tab');
+        if (activeTab) {
+            const tab = document.querySelector(`.list-group-item[href="#${activeTab}"]`);
+            if (tab) {
+                tab.click();
+            }
+        }
+    </script>
+{% endblock %}

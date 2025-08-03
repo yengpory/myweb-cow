@@ -1,0 +1,260 @@
+{% extends "layout/login_register.html" %}
+
+{% block title %}ເຂົ້າສູ່ລະບົບ{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<style>
+    :root {
+        --primary-color: #4e54c8;
+        --secondary-color: #8f94fb;
+        --text-color: #333;
+        --light-gray: #f8f9fa;
+    }
+
+    body {
+        font-family: 'Noto Sans Lao', sans-serif;
+        background-color: var(--light-gray);
+        color: var(--text-color);
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        min-height: 100vh;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 500px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        flex: 1;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .login-header h1 {
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        font-size: 2rem;
+    }
+
+    .login-header h2 {
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: var(--text-color);
+    }
+
+    .form-control {
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        margin-bottom: 1.5rem;
+        font-size: 1rem;
+    }
+
+    .form-control:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 0.25rem rgba(79, 85, 200, 0.25);
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border: none;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: 600;
+        width: 100%;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .btn-login:hover {
+        opacity: 0.9;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 1.5rem 0;
+        color: #777;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .divider::before {
+        margin-right: 1rem;
+    }
+
+    .divider::after {
+        margin-left: 1rem;
+    }
+
+    .forgot-password {
+        text-align: right;
+        margin-bottom: 1.5rem;
+    }
+
+    .forgot-password a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .register {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .register a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .footer-links {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+    }
+
+    .footer-links a {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+
+    /* Mobile-specific optimizations */
+    @media (max-width: 576px) {
+        body {
+            background: white;
+        }
+
+        .login-container {
+            padding: 1rem;
+            box-shadow: none;
+            margin: 0;
+            border-radius: 0;
+            min-height: 100vh;
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .login-header h2 {
+            font-size: 1.2rem;
+        }
+
+        .form-control {
+            padding: 12px;
+        }
+
+        .btn-login {
+            padding: 12px;
+        }
+    }
+
+    /* Error message styling */
+    .alert-error {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        padding: 0.75rem 1.25rem;
+        margin-bottom: 1rem;
+        border: 1px solid transparent;
+        border-radius: 0.25rem;
+    }
+
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        padding: 0.75rem 1.25rem;
+        margin-bottom: 1rem;
+        border: 1px solid transparent;
+        border-radius: 0.25rem;
+    }
+</style>
+
+<div class="container">
+    <div class="login-container">
+        <div class="login-header">
+            <h2>ເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານ</h2>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="mb-3">
+                <input type="email" class="form-control" id="email" name="email" 
+                       placeholder="ປ້ອນອີເມວຂອງທ່ານ" inputmode="email" required>
+            </div>
+
+            <div class="mb-3">
+                <input type="password" class="form-control" id="password" name="password" 
+                       placeholder="ປ້ອນລະຫັດຜ່ານ" required>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#">ລືມລະຫັດຜ່ານ?</a>
+            </div>
+
+            <button type="submit" class="btn-login">
+                ເຂົ້າສູ່ລະບົບ
+            </button>
+        </form>
+
+        <div class="register">
+            ຍັງບໍ່ມີບັນຊີ? <a href="{{ url_for('register') }}">ສະໝັກເປັນສະມາຊີກ</a>
+        </div>
+
+        <div class="footer-links">
+            <p>ຂໍຄວາມຊ່ວຍເຫຼືອ? <a href="#">ຕິດຕໍ່ຫາທິມງານ</a></p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block footer %}
+{{ super() }}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Set viewport height properly on mobile
+    function setViewportHeight() {
+        let vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+
+    setViewportHeight();
+    window.addEventListener('resize', setViewportHeight);
+
+    // Prevent zoom on focus (iOS)
+    document.addEventListener('touchstart', function () { }, { passive: true });
+</script>
+{% endblock %}
